@@ -1,0 +1,42 @@
+[user]
+	email = YOUR_EMAIL@example.com
+	name = Your Name
+
+[init]
+	defaultBranch = main
+
+[pull]
+	ff = true
+	rebase = false
+[merge]
+	ff = true
+	conflictStyle = zdiff3
+[diff]
+	colorMoved = default
+	algorithm = histogram
+
+[core]
+	excludesfile = ~/.gitignore_global
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = true
+	syntax-theme = Monokai Extended
+
+[alias]
+	co = checkout
+	cb = checkout -b
+	sw = switch
+	st = status -sb
+	lg = log --oneline --graph --decorate --all
+	last = log -1 HEAD --stat
+	unstage = reset HEAD --
+	amend = commit --amend --no-edit
+	fixup = commit --fixup
+	sync = !git fetch --all --prune && git rebase origin/$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's@^origin/@@' || echo main)
+	cleanup = !git branch --merged | grep -vE '^\\*|master|main|develop' | xargs -n 1 git branch -d
+	preview-push = log @{u}..HEAD --oneline
