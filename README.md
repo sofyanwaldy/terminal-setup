@@ -5,7 +5,7 @@ Personal zsh + neovim setup for macOS (Apple Silicon).
 ## Quick start on a new machine
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/dotfiles.git ~/dotfiles
+git clone git@github.com:sofyanwaldy/terminal-setup.git ~/dotfiles
 cd ~/dotfiles
 bash install.sh
 ```
